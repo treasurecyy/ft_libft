@@ -3,6 +3,8 @@
 
 #include <stddef.h>
 #include <stdlib.h>
+#include <stdarg.h>
+#include <unistd.h>
 
 // additional functions
 char *ft_itoa(int n);
@@ -77,8 +79,8 @@ int ft_tolower(int c);
 // list functions
 typedef struct s_list
 {
-    void *content;
-    struct s_list *next;
+	void *content;
+	struct s_list *next;
 } t_list;
 
 void ft_lstadd_back(t_list **lst, t_list *new);
@@ -98,5 +100,7 @@ t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
 t_list *ft_lstnew(void *content);
 
 int ft_lstsize(t_list *lst);
+
+int ft_printf(const char *format, ...);
 
 #endif
