@@ -1,7 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstiter.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:22:29 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:22:29 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-void ft_lstiter(t_list *lst, void (*f)(void *))
+void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
+	if (lst == NULL || f == NULL)
+		return ;
 	while (lst)
 	{
 		f(lst->content);
@@ -9,7 +23,7 @@ void ft_lstiter(t_list *lst, void (*f)(void *))
 	}
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 void to_lowercase(void *c);
 int main(void)
 {
@@ -54,4 +68,4 @@ void to_lowercase(void *c)
 {
 	if (*(char *)c >= 'A' && *(char *)c <= 'Z')
 		*(char *)c += 32;
-}
+}*/

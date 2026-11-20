@@ -1,11 +1,26 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:21:22 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:21:22 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-void ft_lstadd_front(t_list **lst, t_list *new)
+void	ft_lstadd_front(t_list **lst, t_list *new)
 {
+	if (lst == NULL || new == NULL)
+		return ;
 	new->next = *lst;
 	*lst = new;
 }
-#include <stdio.h>
+
+/*#include <stdio.h>
 int main(void)
 {
 	t_list *lst;
@@ -18,7 +33,7 @@ int main(void)
 	node0 = ft_lstnew(ft_strdup("A"));
 	node1 = ft_lstnew(ft_strdup("B"));
 	node2 = ft_lstnew(ft_strdup("C"));
-	node_new = ft_lstnew(ft_strdup("New"));
+	node_new = ft_lstnew(ft_strdup(NULL));
 
 	lst = node0;
 	node0->next = node1;
@@ -45,4 +60,4 @@ int main(void)
 	}
 	printf("\n");
 	return 0;
-}
+}*/

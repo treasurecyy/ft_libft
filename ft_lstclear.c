@@ -1,12 +1,23 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstclear.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:22:18 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:22:18 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-void ft_lstclear(t_list **lst, void (*del)(void *))
+void	ft_lstclear(t_list **lst, void (*del)(void *))
 {
-	t_list *temp;
+	t_list	*temp;
 
 	while (!lst || !del)
-		return;
+		return ;
 	while (*lst)
 	{
 		del((*lst)->content);
@@ -16,7 +27,7 @@ void ft_lstclear(t_list **lst, void (*del)(void *))
 	}
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	t_list *lst;
@@ -70,4 +81,4 @@ int main(void)
 	printf("\n");
 
 	return 0;
-}
+}*/

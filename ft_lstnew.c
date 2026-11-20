@@ -1,9 +1,20 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstnew.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:21:08 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:21:08 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-t_list *ft_lstnew(void *content)
+t_list	*ft_lstnew(void *content)
 {
-	t_list *new;
+	t_list	*new;
 
 	new = malloc(sizeof(t_list));
 	if (!new)
@@ -13,7 +24,7 @@ t_list *ft_lstnew(void *content)
 	return (new);
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	char *s = malloc(sizeof(char) * 3);
@@ -25,4 +36,4 @@ int main(void)
 	new = ft_lstnew(s);
 	printf("%s", (char *)new->content);
 	free(new);
-}
+}*/

@@ -1,9 +1,20 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:21:33 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:21:33 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-int ft_lstsize(t_list *lst)
+unsigned int	ft_lstsize(t_list *lst)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (lst != NULL)
@@ -14,7 +25,7 @@ int ft_lstsize(t_list *lst)
 	return (i);
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	t_list *lst;
@@ -55,4 +66,4 @@ int main(void)
 	printf("\n");
 	printf("%d\n", ft_lstsize(lst));
 	return 0;
-}
+}*/

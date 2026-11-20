@@ -1,16 +1,28 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstmap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:22:37 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:22:37 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-static t_list *creat_new_node(t_list *lst, void *(*f)(void *), void (*del)(void *));
-static t_list *clear_new_list(t_list **new_list, void (*del)(void *));
+static t_list	*creat_new_node(t_list *lst, void *(*f)(void *),
+					void (*del)(void *));
+static t_list	*clear_new_list(t_list **new_list, void (*del)(void *));
 
-t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list *new_list;
-	t_list *new_node;
-	t_list *current;
+	t_list	*new_list;
+	t_list	*new_node;
+	t_list	*current;
 
-	if (!lst || !f || !del)
+	if (lst == NULL || f == NULL)
 		return (NULL);
 	new_node = creat_new_node(lst, f, del);
 	if (!new_node)
@@ -22,7 +34,10 @@ t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	{
 		new_node = creat_new_node(lst, f, del);
 		if (!new_node)
+		{
 			clear_new_list(&new_list, del);
+			return (NULL);
+		}
 		current->next = new_node;
 		lst = lst->next;
 		current = current->next;
@@ -30,10 +45,11 @@ t_list *ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	return (new_list);
 }
 
-static t_list *creat_new_node(t_list *lst, void *(*f)(void *), void (*del)(void *))
+static t_list	*creat_new_node(t_list *lst, void *(*f)(void *),
+							void (*del)(void *))
 {
-	t_list *new_node;
-	void *content;
+	t_list	*new_node;
+	void	*content;
 
 	content = f(lst->content);
 	new_node = ft_lstnew(content);
@@ -45,13 +61,13 @@ static t_list *creat_new_node(t_list *lst, void *(*f)(void *), void (*del)(void 
 	return (new_node);
 }
 
-static t_list *clear_new_list(t_list **new_list, void (*del)(void *))
+static t_list	*clear_new_list(t_list **new_list, void (*del)(void *))
 {
 	ft_lstclear(new_list, del);
 	return (NULL);
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 void *to_lowercase(void *c);
 int main(void)
 {
@@ -81,7 +97,7 @@ int main(void)
 	printf("\n");
 
 	t_list *new_list;
-	new_list = ft_lstmap(lst, to_lowercase, free);
+	new_list = ft_lstmap(lst, to_lowercase, NULL);
 
 	printf("the new_list: \n");
 	t_list *current_new;
@@ -100,4 +116,4 @@ void *to_lowercase(void *c)
 	if (*(char *)c >= 'A' && *(char *)c <= 'Z')
 		*(char *)c += 32;
 	return (c);
-}
+}*/

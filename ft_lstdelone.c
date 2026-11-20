@@ -1,15 +1,26 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstdelone.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:22:02 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:22:02 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-void ft_lstdelone(t_list *lst, void (*del)(void *))
+void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
 	if (!lst || !del)
-		return;
+		return ;
 	del(lst->content);
 	free(lst);
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	t_list *lst;
@@ -64,4 +75,4 @@ int main(void)
 	printf("the last node after delating the last node: \n");
 	printf("%s\n", (char *)ft_lstlast(lst)->content);
 	return 0;
-}
+}*/

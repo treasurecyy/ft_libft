@@ -1,19 +1,28 @@
-#include <stdlib.h>
-#include "libft.h"
-t_list *ft_lstlast(t_list *lst);
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:12:16 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:21:53 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-void ft_lstadd_back(t_list **lst, t_list *new)
+#include "libft.h"
+
+void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	if (!lst || !new) /*the pointer pointing to the head is NULL or new t_list is null*/
-		return;
-	if (*lst == NULL)
+	if (lst == NULL || new == NULL)
+		return ;
+	else if (*lst == NULL)
 		*lst = new;
 	else
 		(ft_lstlast(*lst))->next = new;
-	new->next = NULL;
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	t_list *lst;
@@ -29,7 +38,7 @@ int main(void)
 	node2 = ft_lstnew(ft_strdup("C"));
 	node_new = ft_lstnew(ft_strdup("New"));
 
-	lst = node0;
+	lst = NULL;
 	node0->next = node1;
 	node1->next = node2;
 	node2->next = NULL;
@@ -57,8 +66,8 @@ int main(void)
 	printf("%s\n", (char *)ft_lstlast(lst)->content);
 	node_new_last = ft_lstnew(ft_strdup("last"));
 
-	ft_lstadd_back(&lst, node_new_last);
+	ft_lstadd_back(&lst, NULL);
 	printf("after add new node to the last: \n");
 	printf("%s\n", (char *)ft_lstlast(lst)->content);
 	return 0;
-}
+}*/

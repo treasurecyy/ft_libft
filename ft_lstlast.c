@@ -1,7 +1,18 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstlast.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ycao <ycao@learner.42.tech>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 19:21:42 by ycao              #+#    #+#             */
+/*   Updated: 2026/11/04 19:21:42 by ycao             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
-t_list *ft_lstlast(t_list *lst)
+t_list	*ft_lstlast(t_list *lst)
 {
 	while (lst && lst->next != NULL)
 	{
@@ -10,7 +21,7 @@ t_list *ft_lstlast(t_list *lst)
 	return (lst);
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	t_list *lst;
@@ -52,4 +63,4 @@ int main(void)
 	printf("%d\n", ft_lstsize(lst));
 	printf("%s\n", (char *)ft_lstlast(lst)->content);
 	return 0;
-}
+}*/
